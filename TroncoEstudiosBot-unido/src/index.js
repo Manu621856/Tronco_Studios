@@ -142,7 +142,7 @@ client.on(Events.InteractionCreate, async (i) => {
 
     try {
         if (i.commandName === 'play') {
-            console.log(Comando /play recibido de ${i.user.username});
+            console.log(`Comando /play recibido de ${i.user.username}`);
             await i.reply(MENSAJE);
 
         } else if (i.commandName === 'musica') {
