@@ -131,26 +131,39 @@ async function manejarMusica(i, fuente) {
   }
 }
 
+const CANAL_PERMITIDO = "1572005336724799589";
+
 client.on(Events.InteractionCreate, async (i) => {
-  if (!i.isChatInputCommand()) return;
-  try {
-    if (i.commandName === 'play') {
-      console.log(`Comando /play recibido de ${i.user.username}`);
-      await i.reply(MENSAJE);
-    } else if (i.commandName === 'musica') {
-      await manejarMusica(i, 'youtube');
-    } else if (i.commandName === 'soundcloud') {
-      await manejarMusica(i, 'soundcloud');
-    } else {
-      await manejarComandoIA(i); // /ia y /reset
+
+    // Ignorar cualquier interacción fuera del canal autorizado
+    if (i.channelId !== CANAL_PERMITIDO) return;
+
+    if (!i.isChatInputCommand()) return;
+
+    try {
+        if (i.commandName === 'play') {
+            console.log(Comando /play recibido de ${i.user.username});
+            await i.reply(MENSAJE);
+
+        } else if (i.commandName === 'musica') {
+            await manejarMusica(i, 'youtube');
+
+        } else if (i.commandName === 'soundcloud') {
+            await manejarMusica(i, 'soundcloud');
+
+        } else {
+            await manejarComandoIA(i); // /ia y /reset
+        }
+
+    } catch (e) {
+        console.error('Error en un comando:', e);
+        const aviso = 'Ha ocurrido un error.';
+
+        if (i.deferred || i.replied) i.editReply(aviso).catch(() => {});
+        else i.reply(efimero(aviso)).catch(() => {});
     }
-  } catch (e) {
-    console.error('Error en un comando:', e);
-    const aviso = 'Ha ocurrido un error.';
-    if (i.deferred || i.replied) i.editReply(aviso).catch(() => {});
-    else i.reply(efimero(aviso)).catch(() => {});
-  }
 });
+
 
 // --------------------------------------------------- mensajes (moderación e IA)
 
